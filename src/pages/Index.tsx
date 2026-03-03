@@ -59,6 +59,7 @@ const Index = () => {
         onDelete={deleteProfile}
         onBack={() => setActiveTab('home')}
         onEdit={() => setEditingProfile(true)}
+        onResetPlan={handleResetPlan}
       />
     );
   }
@@ -74,13 +75,12 @@ const Index = () => {
           setActiveSessionIndex(null);
         }}
         onGoToProfile={handleGoToProfile}
-        onResetPlan={handleResetPlan}
       />
     );
   }
 
   return (
-    <AppLayout activeTab={activeTab} onTabChange={setActiveTab} onResetPlan={handleResetPlan} onGoToProfile={handleGoToProfile}>
+    <AppLayout activeTab={activeTab} onTabChange={setActiveTab} onGoToProfile={handleGoToProfile}>
       {activeTab === 'home' && (
         <Dashboard
           profile={profile}

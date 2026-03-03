@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { UserProfile } from '@/lib/types';
 import { beginnerWeek, intermediateWeek, levelDescriptions, progressionCriteria } from '@/data/trainingData';
-import { Flame, Trophy, Clock, Zap, ChevronRight, Calendar, ChevronDown, UserPlus, Camera } from 'lucide-react';
+import { Flame, Trophy, Clock, Zap, ChevronRight, Calendar, ChevronDown, UserPlus, Camera, Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface DashboardProps {
@@ -16,6 +16,34 @@ const Dashboard = ({ profile, profiles, onStartSession, onSwitchProfile, onUpdat
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [isDark, setIsDark] = useState(() => {
+    return !document.documentElement.classList.contains('light');
+  });
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    if (next) {
+      document.documentElement.classList.remove('light');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.add('light');
+      localStorage.setItem('theme', 'light');
+    }
+  };
+
+  // Sync theme on mount
+  useEffect(() => {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') {
+      document.documentElement.classList.add('light');
+      setIsDark(false);
+    } else {
+      document.documentElement.classList.remove('light');
+      setIsDark(true);
+    }
+  }, []);
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
@@ -143,6 +171,15 @@ const Dashboard = ({ profile, profiles, onStartSession, onSwitchProfile, onUpdat
               </div>
             )}
           </div>
+
+          {/* Theme Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-secondary border border-border text-foreground hover:bg-secondary/80 transition-colors"
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {isDark ? <Sun className="w-5 h-5 text-accent" /> : <Moon className="w-5 h-5 text-primary" />}
+          </button>
         </div>
       </div>
 

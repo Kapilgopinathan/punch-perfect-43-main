@@ -54,6 +54,54 @@
     --sidebar-border: 220 10% 18%;
     --sidebar-ring: 40 95% 55%;
   }
+
+  .light {
+    --background: 40 20% 97%;
+    --foreground: 220 15% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 12%;
+
+    --primary: 40 95% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 92%;
+    --secondary-foreground: 220 15% 20%;
+
+    --muted: 220 10% 94%;
+    --muted-foreground: 220 10% 42%;
+
+    --accent: 15 85% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 86%;
+    --input: 220 10% 86%;
+    --ring: 40 95% 48%;
+
+    --success: 142 71% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 15% 8%;
+
+    --gold-glow: 40 95% 48%;
+    --gold-dim: 40 60% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 15% 20%;
+    --sidebar-primary: 40 95% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 94%;
+    --sidebar-accent-foreground: 220 15% 20%;
+    --sidebar-border: 220 10% 86%;
+    --sidebar-ring: 40 95% 48%;
+  }
 }
 
 @layer base {
@@ -79,6 +127,9 @@
   }
   .bg-gradient-card {
     background-image: linear-gradient(145deg, hsl(220 12% 14%), hsl(220 12% 10%));
+  }
+  .light .bg-gradient-card {
+    background-image: linear-gradient(145deg, hsl(0 0% 100%), hsl(220 10% 96%));
   }
   .shadow-gold {
     box-shadow: 0 0 30px -5px hsl(40 95% 55% / 0.15);

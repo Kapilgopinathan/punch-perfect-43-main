@@ -1,6 +1,6 @@
 import { UserProfile } from '@/lib/types';
 import { levelDescriptions, progressionCriteria } from '@/data/trainingData';
-import { User, Plus, Trash2, ChevronRight, Ruler, Weight, Flame, Trophy, Calendar, Target, Zap, Pencil } from 'lucide-react';
+import { User, Plus, Trash2, ChevronRight, Ruler, Weight, Flame, Trophy, Calendar, Target, Zap, Pencil, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -15,13 +15,14 @@ interface ProfilePageProps {
   onDelete: (id: string) => void;
   onBack: () => void;
   onEdit: () => void;
+  onResetPlan: () => void;
 }
 
 const goalLabels: Record<string, string> = {
   fitness: 'Fitness', skills: 'Skills', 'weight-loss': 'Weight Loss', power: 'Power',
 };
 
-const ProfilePage = ({ profile, profiles, onSwitch, onAdd, onDelete, onBack, onEdit }: ProfilePageProps) => {
+const ProfilePage = ({ profile, profiles, onSwitch, onAdd, onDelete, onBack, onEdit, onResetPlan }: ProfilePageProps) => {
   const levelInfo = levelDescriptions[profile.skillLevel];
   const progression = progressionCriteria[profile.skillLevel];
   const progressPct = progression.sessionsRequired > 0
@@ -77,7 +78,7 @@ const ProfilePage = ({ profile, profiles, onSwitch, onAdd, onDelete, onBack, onE
       </div>
 
       {/* Level Progress */}
-      <div className="px-6 mb-8">
+      <div className="px-6 mb-4">
         <div className="bg-gradient-card rounded-xl p-4 border border-border">
           <div className="flex items-center justify-between mb-2">
             <h3 className="font-display text-xl text-foreground">LEVEL PROGRESS</h3>
@@ -88,6 +89,32 @@ const ProfilePage = ({ profile, profiles, onSwitch, onAdd, onDelete, onBack, onE
           </div>
           <p className="text-xs text-muted-foreground mt-2">{progression.description}</p>
         </div>
+      </div>
+
+      {/* Reset Plan — applies only to current profile */}
+      <div className="px-6 mb-8">
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-destructive/20 bg-destructive/5 text-destructive hover:bg-destructive/10 hover:border-destructive/40 transition-all">
+              <RotateCcw className="w-4 h-4" />
+              <span className="font-display text-base">RESET {(profile.name || 'Fighter').toUpperCase()}'S TRAINING PLAN</span>
+            </button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Reset {profile.name || 'Fighter'}'s Training Plan?</AlertDialogTitle>
+              <AlertDialogDescription>
+                All saved progress for <strong>{profile.name || 'Fighter'}</strong> will be lost. This will erase their sessions, streaks, and level progress, and take them back to onboarding. Other family profiles will not be affected. This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={onResetPlan} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                Reset {profile.name || 'Fighter'}'s Plan
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
 
       {/* Family Profiles */}
